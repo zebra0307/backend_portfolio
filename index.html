@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satyendra Yadav — Backend Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #111118;
+    --surface2: #1a1a24;
+    --border: #22222e;
+    --accent: #4fffb0;
+    --accent2: #6c63ff;
+    --accent3: #ff6b6b;
+    --text: #e8e8f0;
+    --muted: #6b6b80;
+    --tag-bg: #1a1a24;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Noise overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* Grid background */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(79,255,176,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(79,255,176,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 36px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px 80px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .hero-inner {
+    width: 100%;
+  }
+
+  .hero-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(52px, 8vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin-bottom: 24px;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  .hero-name span {
+    -webkit-text-stroke: 1px rgba(79,255,176,0.4);
+    color: transparent;
+  }
+
+  .hero-tagline {
+    font-size: 18px;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 48px;
+    font-weight: 300;
+    animation: fadeUp 0.6s 0.2s ease both;
+    line-height: 1.7;
+  }
+
+  .hero-tagline strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #0a0a0f;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #3de89a;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(79,255,176,0.25);
+  }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+    border: 1px solid var(--border);
+    transition: all 0.2s;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 80px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border);
+    animation: fadeUp 0.6s 0.4s ease both;
+    flex-wrap: wrap;
+  }
+
+  .stat-item {}
+  .stat-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 100px 60px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 60px;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2px;
+  }
+
+  .skill-card {
+    background: var(--surface);
+    padding: 32px;
+    border: 1px solid var(--border);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(79,255,176,0.04) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+  .skill-card:hover { border-color: rgba(79,255,176,0.2); }
+
+  .skill-icon {
+    font-size: 28px;
+    margin-bottom: 16px;
+  }
+
+  .skill-category {
+    font-family: 'Syne', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 16px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 3px;
+    background: var(--tag-bg);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.03em;
+    transition: all 0.2s;
+  }
+
+  .tag.highlight {
+    background: rgba(79,255,176,0.08);
+    border-color: rgba(79,255,176,0.25);
+    color: var(--accent);
+  }
+
+  /* ── PROJECTS ── */
+  .projects-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 32px;
+    align-items: start;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+
+  .project-card::after {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transition: transform 0.3s;
+    transform-origin: bottom;
+  }
+
+  .project-card:hover { border-color: rgba(79,255,176,0.15); }
+  .project-card:hover::after { transform: scaleY(1); }
+
+  .project-card.featured {
+    background: linear-gradient(135deg, rgba(79,255,176,0.04) 0%, var(--surface) 50%);
+    border-color: rgba(79,255,176,0.15);
+  }
+
+  .project-card.featured::after { transform: scaleY(1); }
+
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    padding-top: 4px;
+    min-width: 28px;
+  }
+
+  .project-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    background: rgba(79,255,176,0.08);
+    border: 1px solid rgba(79,255,176,0.2);
+    padding: 3px 10px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .project-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 600px;
+    margin-bottom: 20px;
+  }
+
+  .project-highlights {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 20px;
+  }
+
+  .project-highlights li {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .project-highlights li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 14px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .project-arrow {
+    color: var(--muted);
+    font-size: 20px;
+    transition: all 0.2s;
+    padding-top: 4px;
+  }
+
+  .project-card:hover .project-arrow {
+    color: var(--accent);
+    transform: translateX(4px);
+  }
+
+  /* ── EDUCATION ── */
+  .edu-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 40px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 24px;
+    align-items: start;
+    transition: border-color 0.2s;
+  }
+
+  .edu-card:hover { border-color: rgba(79,255,176,0.2); }
+
+  .edu-inst {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .edu-degree {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .edu-achievements {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .edu-achievements li {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .edu-achievements li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 8px;
+    top: 3px;
+  }
+
+  .edu-score {
+    text-align: right;
+  }
+
+  .edu-cpi {
+    font-family: 'Syne', sans-serif;
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .edu-cpi-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+
+  .edu-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+
+  /* ── CONTACT ── */
+  .contact-inner {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-inner::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(79,255,176,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+
+  .contact-sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 40px;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 12px 24px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+  }
+
+  .contact-link:hover {
+    color: var(--accent);
+    border-color: rgba(79,255,176,0.3);
+    background: rgba(79,255,176,0.04);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* cursor glow */
+  .cursor-glow {
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(79,255,176,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 50;
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease, top 0.15s ease;
+  }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero, section { padding: 80px 24px; }
+    .hero { padding-top: 100px; }
+    .project-card { grid-template-columns: 1fr; gap: 16px; }
+    .project-arrow { display: none; }
+    .project-num { display: none; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-score { text-align: left; }
+    .contact-inner { padding: 40px 24px; }
+    .hero-stats { gap: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Sendra.dev</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Available for Backend Internship · 2026</div>
+    <h1 class="hero-name">
+      Satyendra<br><span>Yadav</span>
+    </h1>
+    <p class="hero-tagline">
+      Backend developer with hands-on experience in <strong>Node.js, Express.js & PostgreSQL</strong>. I build scalable APIs, optimise databases, and ship reliable systems.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        View Projects
+      </a>
+      <a href="#contact" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in Touch
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-value">#1200+</div>
+        <div class="stat-label">codeforces</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value">7.5</div>
+        <div class="stat-label">CGPA </div>
+      </div>
+      <!-- <div class="stat-item">
+        <div class="stat-value">5+</div>
+        <div class="stat-label">Backend Projects</div>
+      </div> -->
+      <div class="stat-item">
+        <div class="stat-value">Minor</div>
+        <div class="stat-label">Entrepreneurship</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+    <section id="projects">
+    <div class="section-label">Featured Work</div>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-list">
+
+        <div class="project-card featured fade-in">
+    <div class="project-num">02</div>
+    <div>
+        <div class="project-badge">★ Featured</div>
+        <div class="project-name">MERN Stack Blog — Content Management System</div>
+        <p class="project-desc">
+        Developed a dynamic full-stack blogging platform featuring a secure administrative dashboard. Built to handle rich text content, user authentication, and seamless CRUD operations with a responsive UI.
+        </p>
+        <ul class="project-highlights">
+        <li>Architected a NoSQL database schema using MongoDB for flexible blog post structures and user profiles</li>
+        <li>Integrated JWT-based authentication and secure password hashing with bcrypt for protected admin routes</li>
+        <li>Developed a robust backend with Express.js managing image uploads, post filtering, and category-based sorting</li>
+        <li>Built a responsive React frontend utilizing state management for real-time content updates and persistent sessions</li>
+        <li>Implemented an interactive dashboard for creators to write, edit, and delete posts with live preview capabilities</li>
+        </ul>
+        <div class="project-stack">
+        <span class="tag highlight">MongoDB</span>
+        <span class="tag highlight">Express.js</span>
+        <span class="tag highlight">React</span>
+        <span class="tag highlight">Node.js</span>
+        <span class="tag">JWT</span>
+        <span class="tag">Bcrypt</span>
+        <span class="tag">Mongoose</span>
+        <span class="tag">Multer</span>
+        <span class="tag">Redux/Context API</span>
+        </div>
+    </div>
+    <div class="project-arrow">→</div>
+    </div>
+
+    <!-- 1: Expense Splitter REST API -->
+    <div class="project-card featured fade-in">
+      <div class="project-num">01</div>
+      <div>
+        <div class="project-badge">★ Featured</div>
+        <div class="project-name">Expense Splitter — Full-Stack REST API</div>
+        <p class="project-desc">
+          Built a production-grade Splitwise-like platform from scratch. Designed and implemented a complete RESTful backend with multi-table transactional logic, session management, and a React frontend.
+        </p>
+        <ul class="project-highlights">
+          <li>Designed normalised PostgreSQL schema across 6 tables: Users, Friends, Groups, Expenses, ExpenseSplits, Balances</li>
+          <li>Implemented atomic transactions (BEGIN/COMMIT/ROLLBACK) ensuring balance consistency across expense splits & settlements</li>
+          <li>Built 15+ REST API endpoints with proper HTTP status codes, CORS, cookie-based auth sessions</li>
+          <li>Enforced bidirectional friendship inserts and symmetric balance entries in single transactions</li>
+          <li>React frontend with protected routes, real-time balance reconciliation, and "Settle Up" flows</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag highlight">Node.js</span>
+          <span class="tag highlight">Express.js</span>
+          <span class="tag highlight">PostgreSQL</span>
+          <span class="tag highlight">React</span>
+          <span class="tag">REST API</span>
+          <span class="tag">bcrypt</span>
+          <span class="tag">pg Pool</span>
+          <span class="tag">Transactions</span>
+          <span class="tag">CORS</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- 2: Course Registration App -->
+    <div class="project-card fade-in">
+      <div class="project-num">02</div>
+      <div>
+        <div class="project-name">Course Registration Portal — Node.js Backend</div>
+        <p class="project-desc">
+          End-to-end course registration system with server-side rendered views, session-based auth, and critical business logic for slot conflict detection, credit limits, and capacity checks.
+        </p>
+        <ul class="project-highlights">
+          <li>Implemented SQL injection–safe parameterised queries throughout the entire backend</li>
+          <li>Built role-based access control differentiating Student and Instructor flows</li>
+          <li>Enforced multi-constraint registration logic: slot clash, 24-credit cap, capacity, duplicates</li>
+          <li>Instructor override mode: allows registration past credit limit with explicit warning</li>
+          <li>Session middleware (isAuthenticated) protecting all dashboard & registration routes</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag highlight">Node.js</span>
+          <span class="tag highlight">Express.js</span>
+          <span class="tag highlight">PostgreSQL</span>
+          <span class="tag">EJS Templates</span>
+          <span class="tag">Sessions</span>
+          <span class="tag">dotenv</span>
+          <span class="tag">SQL Injection Prevention</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- 3: Vector RAG System -->
+    <div class="project-card fade-in">
+      <div class="project-num">03</div>
+      <div>
+        <div class="project-name">Vector Indexing & RAG Pipeline — pgvector + LLM</div>
+        <p class="project-desc">
+          Built a Retrieval-Augmented Generation system over a 1000-movie IMDB database using pgvector in PostgreSQL. Benchmarked HNSW vs IVFFlat index performance across multiple distance metrics.
+        </p>
+        <ul class="project-highlights">
+          <li>Generated vector embeddings using SmolLM2 (135M) via Ollama for 1000+ movie overviews</li>
+          <li>Implemented approximate k-NN search with Euclidean, Cosine, Inner Product, and Manhattan distance operators</li>
+          <li>Benchmarked No-Index vs HNSW vs IVFFlat (lists=100) for build time and query latency</li>
+          <li>Built complete RAG pipeline: embed query → retrieve top-k → inject into LLM prompt → generate answer</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag highlight">PostgreSQL</span>
+          <span class="tag">pgvector</span>
+          <span class="tag">Python</span>
+          <span class="tag">psycopg2</span>
+          <span class="tag">Ollama</span>
+          <span class="tag">HNSW</span>
+          <span class="tag">IVFFlat</span>
+          <span class="tag">RAG</span>
+          <span class="tag">LLM</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- 4: DB Indexing & Query Optimisation -->
+    <div class="project-card fade-in">
+      <div class="project-num">04</div>
+      <div>
+        <div class="project-name">Database Query Plan Analysis & Indexing</div>
+        <p class="project-desc">
+          Deep-dive investigation into PostgreSQL query planning, simulating real production incidents. Analysed sequential scans, bitmap index scans, nested loop joins, and the NULL semantics of NOT IN vs NOT EXISTS.
+        </p>
+        <ul class="project-highlights">
+          <li>Reproduced and resolved a slow-query incident on a 10,000-row IPL deliveries table using B-tree index creation</li>
+          <li>Measured insert overhead with vs without primary key constraints using EXPLAIN ANALYSE</li>
+          <li>Demonstrated NULL-handling pitfalls of NOT IN under three-valued SQL logic, compared to NOT EXISTS</li>
+          <li>Triggered and explained Bitmap Index Scan, Index Nested Loop Join, and partial index scenarios</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag highlight">PostgreSQL</span>
+          <span class="tag">EXPLAIN ANALYSE</span>
+          <span class="tag">B-tree Index</span>
+          <span class="tag">Query Planning</span>
+          <span class="tag">Bitmap Scan</span>
+          <span class="tag">Nested Loop Join</span>
+          <span class="tag">SQL</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+    <!-- 5: Spark Fraud Detection -->
+    <div class="project-card fade-in">
+      <div class="project-num">05</div>
+      <div>
+        <div class="project-name">Big Data Fraud Detection — Apache Spark</div>
+        <p class="project-desc">
+          Parallelised analysis of large-scale transaction datasets using PySpark to detect fraudulent user behaviour patterns. Implemented both RDD and DataFrame APIs for different analytical tasks.
+        </p>
+        <ul class="project-highlights">
+          <li>Processed movie co-watch sessions using Spark RDDs to generate pairwise similarity scores and top-5 co-occurrence rankings</li>
+          <li>Analysed millions of UPI/card transactions using DataFrame API to flag users by transaction count, city spread, and failure rate</li>
+          <li>Defined multi-criterion suspicion rules: &gt;5000 transactions OR &gt;10 distinct cities OR &gt;50 failed transactions</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">PySpark</span>
+          <span class="tag">Apache Spark</span>
+          <span class="tag">RDD API</span>
+          <span class="tag">DataFrame API</span>
+          <span class="tag">Python</span>
+          <span class="tag">Big Data</span>
+          <span class="tag">Distributed Computing</span>
+        </div>
+      </div>
+      <div class="project-arrow">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Stack</div>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-category">Backend</div>
+      <div class="skill-tags">
+        <span class="tag highlight">Node.js</span>
+        <span class="tag highlight">Express.js</span>
+        <span class="tag">REST API Design</span>
+        <span class="tag">Session Auth</span>
+        <span class="tag">bcrypt</span>
+        <span class="tag">Middleware</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🐘</div>
+      <div class="skill-category">Databases</div>
+      <div class="skill-tags">
+        <span class="tag highlight">PostgreSQL</span>
+        <span class="tag highlight">pgvector</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Transactions</span>
+        <span class="tag">Query Optimisation</span>
+        <span class="tag">Indexing</span>
+        <span class="tag">pg / psycopg2</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-category">Frontend</div>
+      <div class="skill-tags">
+        <span class="tag">React</span>
+        <span class="tag">React Router</span>
+        <span class="tag">Vite</span>
+        <span class="tag">HTML/CSS</span>
+        <span class="tag">EJS</span>
+        <span class="tag">REST Fetch API</span>
+      </div>
+    </div>
+    <div class="skill-card fade-in">
+      <div class="skill-icon">🔬</div>
+      <div class="skill-category">Data & ML Infra</div>
+      <div class="skill-tags">
+        <span class="tag">PySpark</span>
+        <span class="tag">Apache Spark</span>
+        <span class="tag">Vector Embeddings</span>
+        <span class="tag">RAG Pipelines</span>
+        <span class="tag">Ollama</span>
+        <span class="tag">Python</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title">Education</h2>
+
+  <div style="display:flex;flex-direction:column;gap:2px;">
+    <div class="edu-card fade-in" style="border:1px solid var(--border);margin-bottom:2px;">
+      <div>
+        <div class="edu-inst"></div>
+        <div class="edu-degree">B.Tech, Computer Science & Engineering · 2024–2028 </div>
+        <ul class="edu-achievements">
+          <li>Codeforces <strong style="color:var(--text)">1200+</strong> </li>
+          <!-- <li>JEE Mains Rank <strong style="color:var(--text)">1093</strong> — top 0.1% of 1M+ candidates (2023)</li> -->
+          <!-- <li>National Top 1% — National Standard Examination in Physics (NSEP, 2022)</li> -->
+          <!-- <li>State Top 1% — National Standard Examination in Chemistry (NSEC, 2022)</li> -->
+          <!-- <li>TS EAMCET Rank 625 (2023)</li> -->
+        </ul>
+      </div>
+      <div class="edu-score">
+        <div class="edu-cpi">7.5</div>
+        <div class="edu-cpi-label">CGPA</div>
+        <div class="edu-year"></div>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;" class="fade-in">
+      <div class="edu-card">
+        <div>
+          <div class="edu-inst">Jawahar Navodaya Vidyalaya</div>
+          <div class="edu-degree">Intermediate · 2021–2023</div>
+        </div>
+        <div class="edu-score">
+          <div class="edu-cpi" style="font-size:28px;">87.50%</div>
+          <div class="edu-cpi-label">Percentage</div>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div>
+          <div class="edu-inst">Jawahar Navodaya Vidyalaya</div>
+          <div class="edu-degree">Matriculation · CBSE · 2021</div>
+        </div>
+        <div class="edu-score">
+          <div class="edu-cpi" style="font-size:28px;">91.2%</div>
+          <div class="edu-cpi-label">Percentage</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding-bottom:60px;">
+  <div class="contact-inner fade-in">
+    <h2 class="contact-title">Let's Build Together</h2>
+    <p class="contact-sub">Open to backend internship opportunities. Skilled in Postgres, Express.js & Node.js</p>
+    <div class="contact-links">
+      <a href="mailto:23b1022@iitb.ac.in" class="contact-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        y0307satyendra@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/satyendrayadav0307/" class="contact-link" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/zebra0307" class="contact-link" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+        GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="color:var(--accent)">2400052</span> · CSE 2028
+</footer>
+
+<script>
+  // Cursor glow
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  // Intersection observer for fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
